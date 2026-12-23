@@ -24,6 +24,8 @@ Sample test documentation for websites and Android apps.
 
 The True Skate Merch website used for the checklist is no longer available.
 
+[Automated login and logout tests](./automation/login/) with Python, pytest and Playwright.
+
 ---
 
 # Портфолио Junior QA Engineer
@@ -51,3 +53,5 @@ The True Skate Merch website used for the checklist is no longer available.
 | SWISS | [Пустой список языков в профиле](./bug-reports/swiss-empty-language-dropdown.md) |
 
 Сайт True Skate Merch, для которого был составлен чек-лист, больше недоступен.
+
+[Автотесты входа и выхода из аккаунта](./automation/login/) на Python с pytest и Playwright.

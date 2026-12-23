@@ -1,9 +1,20 @@
-### Notes: 
-I encountered several interesting problems while making this automation.
-### 1. Error message duplicate
-* When writing a test for the failed login attempt I was running into the locator errors, I thought that I'm using a wrong type of it. But turned out the page has an example test cases below, which contained the same error messages, meaning I had to specify it somehow.
-* I took `page.locator("#error")` as the baseline and then added a specification `.to_have_text("Your username is invalid!")`. 
-* And that successfully separated the example text from the actual error message
-### 2.  Error: Success!
-* So when I finished and everything seemed to work correctly I gave it to AI to check. And turned out that this site uses the CSS opacity to hide and display the error messages. Meaning that they're always present on the page even if you don't click the "Submit" button.
-*
+# Login and logout tests
+
+[Automated tests](./tests/test_login.py) · [Manual test cases](../../test-cases/login.md)
+
+## Notes
+
+I ran into a couple of interesting problems while writing these tests.
+
+### 1. Duplicate error messages
+
+- When I tried to find "Your password is invalid!" by text, Playwright found two matches. At first I thought I'd picked the wrong locator.
+- Then I noticed that the [login page](https://practicetestautomation.com/practice-test-login/) has example test cases right below the form. One of them contains the exact same message.
+- So I used `page.locator("#error")` to find the error box and `to_have_text()` to check the message inside it.
+
+### 2. Error: Success!
+
+- Once all five tests passed, I asked AI to review them. That's how I found out two of them could pass without clicking "Submit".
+- I commented out the click in tests 3 and 4 to see for myself. Both still passed, one with empty fields and the other with an invalid username.
+- It turns out "Your username is invalid!" is already there when the page loads. The site hides it with `opacity: 0`, but Playwright still considers it visible. So even checking the text and the URL didn't help.
+- I kept those checks and added `expect(error).not_to_have_css("opacity", "0")` alongside `to_be_visible()`. Now if I skip "Submit", both tests fail.
